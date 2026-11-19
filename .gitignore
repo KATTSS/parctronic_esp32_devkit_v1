@@ -54,3 +54,5 @@ Parctronic ESP32.code-workspace
 logs
 notes.md
 .vscode
+/emulation
+

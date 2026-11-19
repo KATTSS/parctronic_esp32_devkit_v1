@@ -1,17 +1,20 @@
 #pragma once
+
 #include <Arduino.h>
 
-class Buzzer
+class AlarmBuzzer
 {
-private:
-    int buzzer_pin;
-    int pwm_channel;      // канал LEDC
-    bool is_active;       // true = активная пищалка, false = пассивная
-
 public:
-    Buzzer(int buzzer_pin, bool is_active = false);
-    bool Initialize();
-    void DistanceBuzz(float distance);
-    void Beep(uint32_t freq_hz, uint32_t duration_ms);
-    void Off();
+    explicit AlarmBuzzer(uint8_t pin) : pin_(pin) {}
+    bool begin();
+    void setLevel(uint8_t level, bool linkLost, uint32_t now);
+    void update(uint32_t now);
+
+private:
+    uint8_t pin_;
+    uint8_t level_ = 0;
+    bool linkLost_ = false;
+    bool ready_ = false;
+    bool sounding_ = false;
+    uint32_t cycleStartMs_ = 0;
 };

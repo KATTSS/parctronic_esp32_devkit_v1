@@ -1,26 +1,27 @@
 #include <Arduino.h>
 #include "Sonar.h"
+#include <Parktronic.h>
 
 Sonar::Sonar(int trigger_pin, int echo_pin)
-{
-    this->trigger_pin = trigger_pin;
-    this->echo_pin = echo_pin;
-};
+    : trigger_pin(trigger_pin), echo_pin(echo_pin) {}
 
-float Sonar::MakeMeasurement()
+uint32_t Sonar::MakeMeasurement()
 {
+    if (digitalRead(echo_pin) == HIGH)
+        return 0;
+
     digitalWrite(this->trigger_pin, LOW);
     delayMicroseconds(5);
     digitalWrite(this->trigger_pin, HIGH);
     delayMicroseconds(100);
     digitalWrite(this->trigger_pin, LOW);
 
-    float duration = pulseIn(this->echo_pin, HIGH, 30000);
-    return duration > 0 ? duration : -1;
+    return pulseIn(this->echo_pin, HIGH, Parktronic::ECHO_TIMEOUT_US);
 }
 
 void Sonar::begin()
 {
     pinMode(trigger_pin, OUTPUT);
+    digitalWrite(trigger_pin, LOW);
     pinMode(echo_pin, INPUT);
-};
+}

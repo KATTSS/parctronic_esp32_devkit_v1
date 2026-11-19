@@ -1,43 +1,80 @@
 #include <Arduino.h>
 #include <EspNowManager.h>
 #include <Packets.h>
+#include <freertos/FreeRTOS.h>
+#include <freertos/queue.h>
 #include "Buzzer.h"
-#include <atomic>
 
-static const char *TAG = "MAIN";
+EspNowManager net(WIFI_STA, WIFI_POWER_8_5dBm);
+AlarmBuzzer buzzer(25);
 
-EspNowManager net;
-static Buzzer buzzer(25, false);
+struct ReceivedPacket
+{
+    DistanceDataPacket data;
+    uint32_t receivedAt;
+    uint8_t sender[6];
+};
 
-static std::atomic<float> g_distance{0.0f};
-static std::atomic<bool> g_new_data{false};
+StaticQueue_t queueStorage;
+uint8_t queueBuffer[sizeof(ReceivedPacket)];
+QueueHandle_t receivedPackets = nullptr;
 
 void setup()
 {
     Logger::begin();
-    LOG_I(TAG, "=== START ===");
-    LOG_I(TAG, "DistanceDataPacket size = %zu", sizeof(DistanceDataPacket));
+    if (!buzzer.begin())
+        LOG_E("MAIN", "Buzzer initialization failed");
 
-    buzzer.Initialize();
-    net.begin();
-
-    net.onPacket<DistanceDataPacket>(
-        PacketType::DISTANCE_DATA,
+    receivedPackets = xQueueCreateStatic(1, sizeof(ReceivedPacket), queueBuffer, &queueStorage);
+    net.onPacket<DistanceDataPacket>(PacketType::DISTANCE_DATA,
         [](const esp_now_recv_info_t *info, const DistanceDataPacket &packet)
         {
-            Serial.printf("Got packet! Distance: %.2f\n", packet.distance_cm);
-            g_distance.store(packet.distance_cm, std::memory_order_relaxed);
-            g_new_data.store(true, std::memory_order_release);
+            if (!info || !validPacket(packet))
+                return;
+            ReceivedPacket received;
+            received.data = packet;
+            received.receivedAt = millis();
+            memcpy(received.sender, info->src_addr, sizeof(received.sender));
+            xQueueOverwrite(receivedPackets, &received);
         });
+
+    if (!net.begin())
+        LOG_E("MAIN", "ESP-NOW initialization failed");
+    LOG_I("MAIN", "MAC: %s", net.getMacAddress().toString().c_str());
 }
 
 void loop()
 {
-    if (g_new_data.load(std::memory_order_acquire))
+    static bool hasPacket = false;
+    static uint8_t sender[6] = {};
+    static uint32_t session = 0;
+    static uint32_t sequence = 0;
+    static uint32_t lastReceivedAt = millis();
+    static uint8_t level = 0;
+    ReceivedPacket received;
+
+    if (xQueueReceive(receivedPackets, &received, 0) == pdTRUE)
     {
-        g_new_data.store(false, std::memory_order_relaxed);
-        float d = g_distance.load(std::memory_order_relaxed);
-        buzzer.DistanceBuzz(d);
+        const auto &packet = received.data;
+        const uint32_t difference = packet.sequence - sequence;
+        const bool sameSender = !hasPacket || memcmp(sender, received.sender, sizeof(sender)) == 0;
+        const bool newer = !hasPacket || packet.session != session ||
+                           (difference != 0 && difference < 0x80000000UL);
+
+        if (sameSender && newer)
+        {
+            memcpy(sender, received.sender, sizeof(sender));
+            session = packet.session;
+            sequence = packet.sequence;
+            lastReceivedAt = received.receivedAt;
+            level = packet.warningLevel;
+            hasPacket = true;
+        }
     }
-    delay(10);
+
+    const uint32_t now = millis();
+    const bool linkLost = uint32_t(now - lastReceivedAt) >= Parktronic::LINK_TIMEOUT_MS;
+    buzzer.setLevel(level, linkLost, now);
+    buzzer.update(now);
+    delay(5);
 }

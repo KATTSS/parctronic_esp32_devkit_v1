@@ -1,72 +1,48 @@
 #include "Buzzer.h"
+#include <Parktronic.h>
 
-// ESP32 Arduino Core 3.x использует новое API ledcAttach/ledcWriteTone
-// Для Core 2.x используйте ledcSetup + ledcAttachPin
-
-Buzzer::Buzzer(int buzzer_pin, bool is_active)
-    : buzzer_pin(buzzer_pin), is_active(is_active)
+bool AlarmBuzzer::begin()
 {
-    pinMode(buzzer_pin, OUTPUT);
-    digitalWrite(buzzer_pin, LOW);
-
-    if (!is_active)
-    {
-        // Пассивная пищалка — используем LEDC (PWM)
-        ledcAttach(buzzer_pin, 2000, 10); // пин, базовая частота, разрядность
-    }
+    pinMode(pin_, OUTPUT);
+    digitalWrite(pin_, LOW);
+    ready_ = ledcAttach(pin_, 2200, 10);
+    if (ready_)
+        ledcWriteTone(pin_, 0);
+    return ready_;
 }
 
-bool Buzzer::Initialize()
+void AlarmBuzzer::setLevel(uint8_t level, bool linkLost, uint32_t now)
 {
-    // Короткая индикация готовности: три пика
-    Beep(2000, 150);
-    delay(100);
-    Beep(2500, 150);
-    delay(100);
-    Beep(3000, 150);
-    return true;
-}
-
-void Buzzer::Beep(uint32_t freq_hz, uint32_t duration_ms)
-{
-    if (is_active)
-    {
-        digitalWrite(buzzer_pin, HIGH);
-        delay(duration_ms);
-        digitalWrite(buzzer_pin, LOW);
-    }
-    else
-    {
-        ledcWriteTone(buzzer_pin, freq_hz);
-        delay(duration_ms);
-        ledcWriteTone(buzzer_pin, 0);
-    }
-}
-
-void Buzzer::DistanceBuzz(float distance)
-{
-    // Чем ближе объект — тем чаще писк
-    // distance в см: 0..400 → интервал 1000..100 мс
-    if (distance <= 0.0f)
+    if (level > Parktronic::MAX_WARNING_LEVEL)
+        level = 0;
+    if (level == level_ && linkLost == linkLost_)
         return;
 
-    uint32_t duration = 50;
-    if (distance < 20)
-        Beep(3000, duration); // очень близко
-    else if (distance < 50)
-        Beep(2500, duration);
-    else if (distance < 100)
-        Beep(2000, duration);
-    else if (distance < 200)
-        Beep(1500, duration);
-    else
-        Beep(1000, duration);
+    level_ = level;
+    linkLost_ = linkLost;
+    cycleStartMs_ = now;
 }
 
-void Buzzer::Off()
+void AlarmBuzzer::update(uint32_t now)
 {
-    if (is_active)
-        digitalWrite(buzzer_pin, LOW);
-    else
-        ledcWriteTone(buzzer_pin, 0);
+    if (!ready_)
+        return;
+
+    constexpr uint16_t periods[] = {0, 800, 500, 300, 150, 0};
+    const uint32_t elapsed = now - cycleStartMs_;
+    bool sound = level_ == Parktronic::MAX_WARNING_LEVEL;
+
+    if (!sound && linkLost_)
+    {
+        const uint32_t phase = elapsed % 3000;
+        sound = phase < 70 || (phase >= 200 && phase < 270);
+    }
+    else if (!sound && level_ > 0)
+        sound = elapsed % periods[level_] < 70;
+
+    if (sound != sounding_)
+    {
+        ledcWriteTone(pin_, sound ? 2200 : 0);
+        sounding_ = sound;
+    }
 }

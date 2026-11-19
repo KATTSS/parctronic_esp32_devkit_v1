@@ -8,6 +8,8 @@
 #include "Packets.h"
 #include <WiFiGeneric.h>
 #include <MacAddress.h>
+#include <cstring>
+#include <functional>
 
 using RawPacketHandler = std::function<void(const esp_now_recv_info_t *esp_now_info, const uint8_t *data, int len)>;
 
@@ -54,12 +56,13 @@ public:
         {
             if (len == sizeof(PacketStruct))
             {
-                const PacketStruct *packet = reinterpret_cast<const PacketStruct *>(data);
-                cb(esp_now_info, *packet);
+                PacketStruct packet;
+                memcpy(&packet, data, sizeof(packet));
+                cb(esp_now_info, packet);
             }
             else
             {
-                LOG_W("ESP_NOW_MANAGER", "Packet size mismatch! Expected: %zu, Received: %d", sizeof(PacketStruct), len);
+                LOG_D("ESP_NOW_MANAGER", "Packet size mismatch! Expected: %zu, Received: %d", sizeof(PacketStruct), len);
             }
         };
     }

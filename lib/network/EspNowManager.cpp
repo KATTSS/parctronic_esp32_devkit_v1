@@ -31,7 +31,8 @@ void EspNowManager::setWifiPower(uint8_t wifi_power)
 
 bool EspNowManager::begin()
 {
-    WiFi.mode(wifiMode);
+    if (!WiFi.mode(wifiMode))
+        return false;
 
     uint8_t macToApply[6];
     bool hasMacToApply = false;
@@ -80,7 +81,12 @@ bool EspNowManager::begin()
         return false;
     }
 
-    WiFi.setTxPower(wifiPower);
+    if (!WiFi.setTxPower(wifiPower) ||
+        esp_wifi_set_channel(1, WIFI_SECOND_CHAN_NONE) != ESP_OK)
+    {
+        esp_now_deinit();
+        return false;
+    }
 
     esp_now_register_send_cb(OnDataSendStatic);
     esp_now_register_recv_cb(OnDataRecvStatic);
@@ -210,11 +216,11 @@ void EspNowManager::OnDataSendStatic(const esp_now_send_info_t *tx_info, esp_now
 {
     if (status == ESP_NOW_SEND_SUCCESS)
     {
-        LOG_I(TAG, "Data sent successfully");
+        LOG_D(TAG, "Data sent successfully");
     }
     else
     {
-        LOG_E(TAG, "Failed to send data");
+        LOG_D(TAG, "Failed to send data");
     }
 }
 
@@ -226,7 +232,7 @@ void EspNowManager::OnDataRecvStatic(const esp_now_recv_info_t *esp_now_info, co
 
 void EspNowManager::handleReceive(const esp_now_recv_info_t *esp_now_info, const uint8_t *data, int len)
 {
-    if (len < sizeof(PacketHeader))
+    if (!esp_now_info || !data || len < static_cast<int>(sizeof(PacketHeader)))
         return;
 
     const PacketHeader *header = reinterpret_cast<const PacketHeader *>(data);
@@ -234,7 +240,6 @@ void EspNowManager::handleReceive(const esp_now_recv_info_t *esp_now_info, const
     auto it = handlers.find(header->type);
     if (it != handlers.end())
     {
-        RawPacketHandler handlerCopy = it->second;
-        handlerCopy(esp_now_info, data, len);
+        it->second(esp_now_info, data, len);
     }
 }

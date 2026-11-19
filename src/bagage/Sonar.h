@@ -1,11 +1,13 @@
 #ifndef SONAR_H
 #define SONAR_H
 
+#include <stdint.h>
+
 class Sonar
 {
 public:
     Sonar(int trigger_pin, int echo_pin);
-    float MakeMeasurement();
+    uint32_t MakeMeasurement();
     void begin();
 
 private:
@@ -13,4 +15,4 @@ private:
     int echo_pin;
 };
 
-#endif 
+#endif
