@@ -4,11 +4,13 @@
 
 inline constexpr uint8_t BROADCAST_MAC[] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF};
 inline constexpr uint8_t PACKET_VERSION = 2;
+inline constexpr uint32_t ACK_INTERVAL_MS = 500;
 
 enum class PacketType : uint8_t
 {
     UNKNOWN = 0,
-    DISTANCE_DATA
+    DISTANCE_DATA,
+    DISTANCE_ACK
 };
 
 enum PacketFlags : uint8_t
@@ -41,9 +43,30 @@ struct DistanceDataPacket
     uint8_t warningLevel = 0;
     uint8_t flags = 0;
 };
+
+struct DistanceAckPacket
+{
+    PacketHeader packet = {PacketType::DISTANCE_ACK};
+    uint8_t version = PACKET_VERSION;
+    uint32_t session = 0;
+    uint32_t sequence = 0;
+};
 #pragma pack(pop)
 
 static_assert(sizeof(DistanceDataPacket) == 48, "Unexpected packet layout");
+static_assert(sizeof(DistanceAckPacket) == 10, "Unexpected ACK packet layout");
+
+inline bool isNewerSequence(uint32_t sequence, uint32_t previous)
+{
+    const uint32_t difference = sequence - previous;
+    return difference != 0 && difference < 0x80000000UL;
+}
+
+inline bool validPacket(const DistanceAckPacket &ack, uint32_t session)
+{
+    return ack.packet.type == PacketType::DISTANCE_ACK && ack.version == PACKET_VERSION &&
+           ack.session == session;
+}
 
 inline bool validPacket(const DistanceDataPacket &packet)
 {

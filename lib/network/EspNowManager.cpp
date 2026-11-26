@@ -207,7 +207,7 @@ bool EspNowManager::applyMacAddress()
 
 MacAddress EspNowManager::getMacAddress() const
 {
-    uint8_t mac[6];
+    uint8_t mac[6] = {};
     esp_wifi_get_mac(WIFI_IF_STA, mac);
     return MacAddress(mac);
 }

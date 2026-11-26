@@ -1,12 +1,16 @@
 #include <Arduino.h>
+#include <BuiltinLed.h>
 #include <EspNowManager.h>
 #include <Packets.h>
+#include <algorithm>
 #include <freertos/FreeRTOS.h>
 #include <freertos/queue.h>
 #include "Buzzer.h"
+using namespace Parktronic;
 
 EspNowManager net(WIFI_STA, WIFI_POWER_8_5dBm);
 AlarmBuzzer buzzer(25);
+bool buzzerReady = false;
 
 struct ReceivedPacket
 {
@@ -19,10 +23,49 @@ StaticQueue_t queueStorage;
 uint8_t queueBuffer[sizeof(ReceivedPacket)];
 QueueHandle_t receivedPackets = nullptr;
 
+void acknowledgePacket(const ReceivedPacket &received)
+{
+    const uint32_t now = millis();
+    static uint32_t lastAttemptAt = now - ACK_INTERVAL_MS;
+    static bool peerReady = false;
+
+    if (uint32_t(now - lastAttemptAt) < ACK_INTERVAL_MS)
+        return;
+    lastAttemptAt = now;
+
+    const MacAddress peer(received.sender);
+    if (!peerReady)
+        peerReady = net.addPeer(peer);
+    if (peerReady)
+    {
+        DistanceAckPacket ack;
+        ack.session = received.data.session;
+        ack.sequence = received.data.sequence;
+        net.send(peer, ack);
+    }
+}
+
+void updateStatusLED(uint32_t now, bool linkLost, bool fullPoll, bool incompleteCoverage, uint8_t level)
+{
+    bool ledOn = fullPoll;
+    if (linkLost)
+        ledOn = statusFlashes(now, 2);
+    else if (incompleteCoverage)
+        ledOn = statusFlashes(now, level == 0 ? 1 : 3);
+    else if (level != 0)
+        ledOn = now % 250 < 125;
+    else if (!buzzerReady)
+        ledOn = statusFlashes(now, 4);
+
+    digitalWrite(LED_BUILTIN, ledOn ? HIGH : LOW);
+}
+
 void setup()
 {
     Logger::begin();
-    if (!buzzer.begin())
+    setupBuiltinLED();
+    buzzerReady = buzzer.begin();
+    if (!buzzerReady)
         LOG_E("MAIN", "Buzzer initialization failed");
 
     receivedPackets = xQueueCreateStatic(1, sizeof(ReceivedPacket), queueBuffer, &queueStorage);
@@ -46,20 +89,22 @@ void setup()
 void loop()
 {
     static bool hasPacket = false;
+    static bool fullPoll = false;
+    static bool incompleteCoverage = false;
+    static bool startupHandled = false;
     static uint8_t sender[6] = {};
     static uint32_t session = 0;
     static uint32_t sequence = 0;
     static uint32_t lastReceivedAt = millis();
     static uint8_t level = 0;
     ReceivedPacket received;
+    bool startupReady = false;
 
     if (xQueueReceive(receivedPackets, &received, 0) == pdTRUE)
     {
         const auto &packet = received.data;
-        const uint32_t difference = packet.sequence - sequence;
         const bool sameSender = !hasPacket || memcmp(sender, received.sender, sizeof(sender)) == 0;
-        const bool newer = !hasPacket || packet.session != session ||
-                           (difference != 0 && difference < 0x80000000UL);
+        const bool newer = !hasPacket || packet.session != session || isNewerSequence(packet.sequence, sequence);
 
         if (sameSender && newer)
         {
@@ -69,12 +114,27 @@ void loop()
             lastReceivedAt = received.receivedAt;
             level = packet.warningLevel;
             hasPacket = true;
+
+            fullPoll = std::all_of(packet.sensors, packet.sensors + SENSOR_COUNT,
+                [](const SensorReading &reading) { return reading.state != ReadingState::NOT_MEASURED; });
+            incompleteCoverage = fullPoll && (packet.flags & (INCOMPLETE_COVERAGE | CLOSE_TARGET_LOST)) != 0;
+            if (!startupHandled && fullPoll)
+            {
+                startupHandled = true;
+                startupReady = true;
+            }
+            acknowledgePacket(received);
         }
     }
 
     const uint32_t now = millis();
     const bool linkLost = uint32_t(now - lastReceivedAt) >= Parktronic::LINK_TIMEOUT_MS;
     buzzer.setLevel(level, linkLost, now);
+    const bool normal = buzzerReady && !linkLost && fullPoll && !incompleteCoverage && level == 0;
+    buzzer.setNormalOperation(normal, now);
+    if (startupReady)
+        buzzer.playStartupTone(now);
     buzzer.update(now);
+    updateStatusLED(now, linkLost, fullPoll, incompleteCoverage, level);
     delay(5);
 }
