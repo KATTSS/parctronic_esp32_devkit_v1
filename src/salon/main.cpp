@@ -3,6 +3,7 @@
 #include <EspNowManager.h>
 #include <Packets.h>
 #include <algorithm>
+#include <cstdio>
 #include <freertos/FreeRTOS.h>
 #include <freertos/queue.h>
 #include "Buzzer.h"
@@ -60,6 +61,24 @@ void updateStatusLED(uint32_t now, bool linkLost, bool fullPoll, bool incomplete
     digitalWrite(LED_BUILTIN, ledOn ? HIGH : LOW);
 }
 
+void logState(uint32_t now, const ReceivedPacket *received, bool accepted,
+              uint8_t appliedLevel, bool linkLost, uint16_t buzzerHz, bool closeTargetReminder)
+{
+    char packetFields[48] = ",,,,";
+    if (received)
+    {
+        const auto &packet = received->data;
+        std::snprintf(packetFields, sizeof(packetFields), "%lu,%lu,%lu,%u,%u",
+                      static_cast<unsigned long>(received->receivedAt),
+                      static_cast<unsigned long>(packet.session), static_cast<unsigned long>(packet.sequence),
+                      static_cast<unsigned>(packet.warningLevel), static_cast<unsigned>(accepted));
+    }
+
+    LOG_I("SALON_CSV", "%lu,%s,%u,%u,%u,%u", static_cast<unsigned long>(now), packetFields,
+          static_cast<unsigned>(appliedLevel), static_cast<unsigned>(linkLost),
+          static_cast<unsigned>(buzzerHz), static_cast<unsigned>(closeTargetReminder));
+}
+
 void setup()
 {
     Logger::begin();
@@ -92,6 +111,7 @@ void loop()
     static bool fullPoll = false;
     static bool incompleteCoverage = false;
     static bool startupHandled = false;
+    static bool remindOfLostCloseTarget = false;
     static uint8_t sender[6] = {};
     static uint32_t session = 0;
     static uint32_t sequence = 0;
@@ -99,8 +119,10 @@ void loop()
     static uint8_t level = 0;
     ReceivedPacket received;
     bool startupReady = false;
+    bool accepted = false;
 
-    if (xQueueReceive(receivedPackets, &received, 0) == pdTRUE)
+    const bool packetDequeued = xQueueReceive(receivedPackets, &received, 0) == pdTRUE;
+    if (packetDequeued)
     {
         const auto &packet = received.data;
         const bool sameSender = !hasPacket || memcmp(sender, received.sender, sizeof(sender)) == 0;
@@ -108,11 +130,13 @@ void loop()
 
         if (sameSender && newer)
         {
+            accepted = true;
             memcpy(sender, received.sender, sizeof(sender));
             session = packet.session;
             sequence = packet.sequence;
             lastReceivedAt = received.receivedAt;
             level = packet.warningLevel;
+            remindOfLostCloseTarget = shouldRemindOfLostCloseTarget(packet);
             hasPacket = true;
 
             fullPoll = std::all_of(packet.sensors, packet.sensors + SENSOR_COUNT,
@@ -129,12 +153,27 @@ void loop()
 
     const uint32_t now = millis();
     const bool linkLost = uint32_t(now - lastReceivedAt) >= Parktronic::LINK_TIMEOUT_MS;
-    buzzer.setLevel(level, linkLost, now);
+    const bool closeTargetReminder = remindOfLostCloseTarget && !linkLost;
+    buzzer.setLevel(level, linkLost, now, closeTargetReminder);
     const bool normal = buzzerReady && !linkLost && fullPoll && !incompleteCoverage && level == 0;
     buzzer.setNormalOperation(normal, now);
     if (startupReady)
         buzzer.playStartupTone(now);
+    const uint16_t previousBuzzerHz = buzzer.frequencyHz();
     buzzer.update(now);
     updateStatusLED(now, linkLost, fullPoll, incompleteCoverage, level);
+
+    constexpr uint32_t LOG_INTERVAL_MS = 1000;
+    static uint32_t lastLogAt = now - LOG_INTERVAL_MS;
+    static bool lastLoggedLinkLost = false;
+    const uint16_t buzzerHz = buzzer.frequencyHz();
+    if (packetDequeued || linkLost != lastLoggedLinkLost || buzzerHz != previousBuzzerHz ||
+        uint32_t(now - lastLogAt) >= LOG_INTERVAL_MS)
+    {
+        logState(now, packetDequeued ? &received : nullptr, accepted, level, linkLost,
+                 buzzerHz, closeTargetReminder);
+        lastLogAt = now;
+        lastLoggedLinkLost = linkLost;
+    }
     delay(5);
 }

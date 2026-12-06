@@ -11,15 +11,16 @@ bool AlarmBuzzer::begin()
     return ready_;
 }
 
-void AlarmBuzzer::setLevel(uint8_t level, bool linkLost, uint32_t now)
+void AlarmBuzzer::setLevel(uint8_t level, bool linkLost, uint32_t now, bool closeTargetReminder)
 {
     if (level > Parktronic::MAX_WARNING_LEVEL)
         level = 0;
-    if (level == level_ && linkLost == linkLost_)
+    if (level == level_ && linkLost == linkLost_ && closeTargetReminder == closeTargetReminder_)
         return;
 
     level_ = level;
     linkLost_ = linkLost;
+    closeTargetReminder_ = closeTargetReminder;
     statusTone_ = StatusTone::None;
     cycleStartMs_ = now;
 }
@@ -62,7 +63,12 @@ void AlarmBuzzer::update(uint32_t now)
     const uint32_t elapsed = now - cycleStartMs_;
     bool sound = level_ == Parktronic::MAX_WARNING_LEVEL;
 
-    if (!sound && linkLost_)
+    if (sound && closeTargetReminder_ && !linkLost_)
+    {
+        const uint32_t phase = elapsed % 2000;
+        sound = phase < 600 && phase % 200 < 70;
+    }
+    else if (!sound && linkLost_)
     {
         const uint32_t phase = elapsed % 3000;
         sound = phase < 70 || (phase >= 200 && phase < 270);

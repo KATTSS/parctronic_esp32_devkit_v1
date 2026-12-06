@@ -59,18 +59,18 @@ void setup()
   packet.session = esp_random();
   lastAckAt.store(millis(), std::memory_order_relaxed);
   net.onPacket<DistanceAckPacket>(PacketType::DISTANCE_ACK,
-      [](const esp_now_recv_info_t *info, const DistanceAckPacket &ack)
-      {
-        static bool hasAck = false;
-        static uint32_t lastSequence = 0;
-        if (!info || memcmp(info->src_addr, receiverMac.bytes, sizeof(receiverMac.bytes)) != 0 ||
-            !validPacket(ack, packet.session) || (hasAck && !isNewerSequence(ack.sequence, lastSequence)))
-          return;
+                                  [](const esp_now_recv_info_t *info, const DistanceAckPacket &ack)
+                                  {
+                                    static bool hasAck = false;
+                                    static uint32_t lastSequence = 0;
+                                    if (!info || memcmp(info->src_addr, receiverMac.bytes, sizeof(receiverMac.bytes)) != 0 ||
+                                        !validPacket(ack, packet.session) || (hasAck && !isNewerSequence(ack.sequence, lastSequence)))
+                                      return;
 
-        lastSequence = ack.sequence;
-        hasAck = true;
-        lastAckAt.store(millis(), std::memory_order_relaxed);
-      });
+                                    lastSequence = ack.sequence;
+                                    hasAck = true;
+                                    lastAckAt.store(millis(), std::memory_order_relaxed);
+                                  });
   networkReady = net.begin() && net.addPeer(receiverMac);
   LOG_I("MAIN", "MAC: %s; sensor interval: %lu ms", net.getMacAddress().toString().c_str(),
         static_cast<unsigned long>(SENSOR_SLOT_MS));

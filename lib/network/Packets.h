@@ -56,6 +56,20 @@ struct DistanceAckPacket
 static_assert(sizeof(DistanceDataPacket) == 48, "Unexpected packet layout");
 static_assert(sizeof(DistanceAckPacket) == 10, "Unexpected ACK packet layout");
 
+inline bool shouldRemindOfLostCloseTarget(const DistanceDataPacket &packet)
+{
+    using namespace Parktronic;
+    constexpr uint16_t CLOSE_TARGET_HOLD_MS = 14500;
+    if (packet.warningLevel != MAX_WARNING_LEVEL || (packet.flags & CLOSE_TARGET_LOST) == 0)
+        return false;
+
+    for (const auto &reading : packet.sensors)
+        if (reading.warningLevel == MAX_WARNING_LEVEL && reading.ageMs < CLOSE_TARGET_HOLD_MS)
+            return false;
+
+    return true;
+}
+
 inline bool isNewerSequence(uint32_t sequence, uint32_t previous)
 {
     const uint32_t difference = sequence - previous;
