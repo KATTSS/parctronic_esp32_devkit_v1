@@ -95,6 +95,17 @@ static void packets()
     assert(validPacket(p));
     p.sensors[0].state = static_cast<ReadingState>(255);
     assert(!validPacket(p));
+
+    DistanceAckPacket ack;
+    ack.session = 123;
+    assert(validPacket(ack, 123) && !validPacket(ack, 124));
+    ack.version = 1;
+    assert(!validPacket(ack, 123));
+    ack.version = PACKET_VERSION;
+    ack.packet.type = PacketType::DISTANCE_DATA;
+    assert(!validPacket(ack, 123));
+    assert(isNewerSequence(0, UINT32_MAX));
+    assert(!isNewerSequence(10, 10) && !isNewerSequence(9, 10));
 }
 
 static void sounds()
@@ -136,12 +147,124 @@ static void sounds()
     buzzer.update(100);
     assert(tone == 0);
 
+    buzzer.playStartupTone(200);
+    buzzer.update(200);
+    assert(tone == 2800);
+    buzzer.update(299);
+    assert(tone == 2800);
+    buzzer.update(300);
+    assert(tone == 0);
+
+    buzzer.playStartupTone(400);
+    buzzer.update(400);
+    assert(tone == 2800);
+    buzzer.setLevel(5, false, 410);
+    buzzer.update(410);
+    assert(tone == 2200);
+    buzzer.playStartupTone(420);
+    buzzer.update(420);
+    assert(tone == 2200);
+    buzzer.setLevel(0, false, 430);
+    buzzer.update(430);
+    assert(tone == 0);
+
     attachOk = false;
     AlarmBuzzer unavailable(25);
     assert(!unavailable.begin());
     unavailable.setLevel(5, false, 0);
     unavailable.update(0);
     assert(tone == 0);
+}
+
+static void lostCloseTargetReminder()
+{
+    DistanceDataPacket packet;
+    packet.warningLevel = MAX_WARNING_LEVEL;
+    packet.sensors[0] = {35, 14499, ReadingState::NO_ECHO, MAX_WARNING_LEVEL};
+    packet.flags = INCOMPLETE_COVERAGE | CLOSE_TARGET_LOST;
+    assert(validPacket(packet) && !shouldRemindOfLostCloseTarget(packet));
+    packet.sensors[0].ageMs = 14500;
+    assert(shouldRemindOfLostCloseTarget(packet));
+    packet.sensors[1] = {25, 0, ReadingState::VALID, MAX_WARNING_LEVEL};
+    assert(!shouldRemindOfLostCloseTarget(packet));
+    packet.sensors[1] = {25, 14500, ReadingState::NO_ECHO, MAX_WARNING_LEVEL};
+    assert(shouldRemindOfLostCloseTarget(packet));
+    packet.sensors[0].ageMs = UINT16_MAX;
+    assert(shouldRemindOfLostCloseTarget(packet));
+
+    attachOk = true;
+    AlarmBuzzer buzzer(25);
+    assert(buzzer.begin());
+    buzzer.setLevel(MAX_WARNING_LEVEL, false, 0);
+    buzzer.update(14499);
+    assert(tone == 2200);
+
+    buzzer.setLevel(MAX_WARNING_LEVEL, false, 14500, true);
+    constexpr uint32_t pulseOffsets[] = {0, 200, 400, 2000};
+    for (uint32_t offset : pulseOffsets)
+    {
+        buzzer.setLevel(MAX_WARNING_LEVEL, false, 14500 + offset, true);
+        buzzer.update(14500 + offset);
+        assert(tone == 2200);
+        buzzer.update(14570 + offset);
+        assert(tone == 0);
+    }
+
+    buzzer.setLevel(MAX_WARNING_LEVEL, false, 16600);
+    buzzer.update(16600);
+    buzzer.update(17500);
+    assert(tone == 2200);
+
+    buzzer.setLevel(MAX_WARNING_LEVEL, true, 18000, true);
+    buzzer.update(19000);
+    assert(tone == 2200);
+
+    buzzer.setLevel(0, false, 19500);
+    buzzer.update(19500);
+    assert(tone == 0);
+}
+
+static void normalOperationTone()
+{
+    attachOk = true;
+    AlarmBuzzer buzzer(25);
+    assert(buzzer.begin());
+
+    const auto tick = [&buzzer](uint32_t now, uint8_t level = 0, bool linkLost = false,
+                               bool coverageReady = true, bool startup = false)
+    {
+        buzzer.setLevel(level, linkLost, now);
+        buzzer.setNormalOperation(coverageReady && !linkLost && level == 0, now);
+        if (startup)
+            buzzer.playStartupTone(now);
+        buzzer.update(now);
+        return tone;
+    };
+
+    assert(tick(100, 0, false, true, true) == 2800);
+    assert(tick(200) == 0);
+    assert(tick(1100) == 0);
+
+    assert(tick(2000, 1) == 2200);
+    assert(tick(2100) == 0);
+    assert(tick(3099) == 0);
+    assert(tick(3100) == 3200);
+    assert(tick(3179) == 3200);
+    assert(tick(3180) == 0);
+    assert(tick(5000) == 0);
+
+    assert(tick(5100, 0, false, false) == 0);
+    assert(tick(6200, 0, false, false) == 0);
+    assert(tick(6500) == 0);
+    assert(tick(7500) == 3200);
+    assert(tick(7510, 0, false, false) == 0);
+
+    assert(tick(8000, 0, true) == 2200);
+    assert(tick(10010, 0, true) == 0);
+    assert(tick(10100) == 0);
+    assert(tick(11099) == 0);
+    assert(tick(11100) == 3200);
+    assert(tick(11105, 5) == 2200);
 }
 
 static void sonar()
@@ -162,6 +285,8 @@ int main()
     measurements();
     packets();
     sounds();
+    lostCloseTargetReminder();
+    normalOperationTone();
     sonar();
     std::puts("Measurement, packet, buzzer and sonar checks passed");
 }

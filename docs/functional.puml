@@ -1,5 +1,4 @@
 @startuml Функциональная схема
-title Функциональная схема парктроника ESP32
 
 top to bottom direction
 skinparam monochrome true
@@ -11,7 +10,7 @@ skinparam ArrowThickness 1
 rectangle "Измерительный узел (багажник)" {
   rectangle "Последовательный опрос\nшести датчиков" as poll
   rectangle "Измерение длительности ECHO\nи расчёт расстояния" as measure
-  rectangle "Проверка измерений\nи определение уровня предупреждения\nдля каждого датчика" as assess
+  rectangle "Проверка измерений\nи определение уровня предупреждения\nдля каждого датчика с удержанием состояния" as assess
   rectangle "Выбор максимального уровня\nи формирование пакета измерений" as pack
 }
 
@@ -34,5 +33,6 @@ pack -down-> receive : ESP-NOW, пакет измерений
 receive -down-> selectAlarm : Уровень и время приёма
 selectAlarm -down-> pwm : Режим звукового сигнала
 pwm -down-> buzzer : ШИМ
+receive -left-> pack : ESP-NOW, ACK (session, sequence)
 
 @enduml
