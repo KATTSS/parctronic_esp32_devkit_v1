@@ -1,0 +1,102 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Диаграмма развёртывания" id="deployment-a3">
+    <mxGraphModel dx="2106" dy="1186" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#17263C;strokeColor=#45566F;strokeWidth=1.5;shadow=0;text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=35;fontStyle=1;" value="Диаграмма развёртывания парктроника ESP32" vertex="1">
+          <mxGeometry height="60" width="1496.4762" x="78.7619" y="78.7205" as="geometry" />
+        </mxCell>
+        <mxCell id="sensors_block" parent="1" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#17263C;strokeColor=light-dark(#000000, #97a6bb);strokeWidth=1.5;shadow=0;shape=cube;size=12;direction=south;whiteSpace=wrap;rounded=0;verticalAlign=top;spacingTop=19;fillColor=none;fontSize=23;fontStyle=1;" value="Блок ультразвуковых датчиков&lt;br&gt;6 × AJ-SR04M" vertex="1">
+          <mxGeometry height="903.5295" width="488" x="160.00189999999998" y="186" as="geometry" />
+        </mxCell>
+        <mxCell id="l1" parent="sensors_block" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#17263C;strokeColor=light-dark(#000000, #97a6bb);strokeWidth=1.5;shadow=0;shape=cube;size=12;direction=south;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#FFFFFF;fontSize=17;" value="Светодиод 1" vertex="1">
+          <mxGeometry height="68" width="162" x="36" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="s1" parent="sensors_block" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#17263C;strokeColor=light-dark(#000000, #97a6bb);strokeWidth=1.5;shadow=0;shape=cube;size=12;direction=south;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#FFFFFF;fontSize=17;" value="Датчик 1" vertex="1">
+          <mxGeometry height="68" width="162" x="290" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="l2" parent="sensors_block" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#17263C;strokeColor=light-dark(#000000, #97a6bb);strokeWidth=1.5;shadow=0;shape=cube;size=12;direction=south;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#FFFFFF;fontSize=17;" value="Светодиод 2" vertex="1">
+          <mxGeometry height="68" width="162" x="36" y="237" as="geometry" />
+        </mxCell>
+        <mxCell id="s2" parent="sensors_block" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#17263C;strokeColor=light-dark(#000000, #97a6bb);strokeWidth=1.5;shadow=0;shape=cube;size=12;direction=south;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#FFFFFF;fontSize=17;" value="Датчик 2" vertex="1">
+          <mxGeometry height="68" width="162" x="290" y="237" as="geometry" />
+        </mxCell>
+        <mxCell id="l3" parent="sensors_block" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#17263C;strokeColor=light-dark(#000000, #97a6bb);strokeWidth=1.5;shadow=0;shape=cube;size=12;direction=south;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#FFFFFF;fontSize=17;" value="Светодиод 3" vertex="1">
+          <mxGeometry height="68" width="162" x="36" y="364" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" parent="sensors_block" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#17263C;strokeColor=light-dark(#000000, #97a6bb);strokeWidth=1.5;shadow=0;shape=cube;size=12;direction=south;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#FFFFFF;fontSize=17;" value="Датчик 3" vertex="1">
+          <mxGeometry height="68" width="162" x="290" y="364" as="geometry" />
+        </mxCell>
+        <mxCell id="l4" parent="sensors_block" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#17263C;strokeColor=light-dark(#000000, #97a6bb);strokeWidth=1.5;shadow=0;shape=cube;size=12;direction=south;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#FFFFFF;fontSize=17;" value="Светодиод 4" vertex="1">
+          <mxGeometry height="68" width="162" x="36" y="491" as="geometry" />
+        </mxCell>
+        <mxCell id="s4" parent="sensors_block" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#17263C;strokeColor=light-dark(#000000, #97a6bb);strokeWidth=1.5;shadow=0;shape=cube;size=12;direction=south;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#FFFFFF;fontSize=17;" value="Датчик 4" vertex="1">
+          <mxGeometry height="68" width="162" x="290" y="491" as="geometry" />
+        </mxCell>
+        <mxCell id="l5" parent="sensors_block" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#17263C;strokeColor=light-dark(#000000, #97a6bb);strokeWidth=1.5;shadow=0;shape=cube;size=12;direction=south;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#FFFFFF;fontSize=17;" value="Светодиод 5" vertex="1">
+          <mxGeometry height="68" width="162" x="36" y="618" as="geometry" />
+        </mxCell>
+        <mxCell id="s5" parent="sensors_block" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#17263C;strokeColor=light-dark(#000000, #97a6bb);strokeWidth=1.5;shadow=0;shape=cube;size=12;direction=south;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#FFFFFF;fontSize=17;" value="Датчик 5" vertex="1">
+          <mxGeometry height="68" width="162" x="290" y="618" as="geometry" />
+        </mxCell>
+        <mxCell id="l6" parent="sensors_block" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#17263C;strokeColor=light-dark(#000000, #97a6bb);strokeWidth=1.5;shadow=0;shape=cube;size=12;direction=south;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#FFFFFF;fontSize=17;" value="Светодиод 6" vertex="1">
+          <mxGeometry height="68" width="162" x="36" y="745" as="geometry" />
+        </mxCell>
+        <mxCell id="s6" parent="sensors_block" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#17263C;strokeColor=light-dark(#000000, #97a6bb);strokeWidth=1.5;shadow=0;shape=cube;size=12;direction=south;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#FFFFFF;fontSize=17;" value="Датчик 6" vertex="1">
+          <mxGeometry height="68" width="162" x="290" y="745" as="geometry" />
+        </mxCell>
+        <mxCell id="l1-s1" edge="1" parent="sensors_block" source="l1" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#17263C;strokeColor=light-dark(#000000, #97a6bb);strokeWidth=1.5;shadow=0;edgeStyle=none;rounded=0;entryX=0.5;entryY=1;entryPerimeter=0;labelBackgroundColor=#FFFFFF;fontSize=14;endFill=1;endSize=9;endArrow=block;entryDx=6;entryDy=0;exitX=0.5;exitY=0;exitDx=-6;exitDy=0;exitPerimeter=0;" target="s1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l2-s2" edge="1" parent="sensors_block" source="l2" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#17263C;strokeColor=light-dark(#000000, #97a6bb);strokeWidth=1.5;shadow=0;edgeStyle=none;rounded=0;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;labelBackgroundColor=#FFFFFF;fontSize=14;endFill=1;endSize=9;endArrow=block;entryDx=6;entryDy=0;exitDx=-6;exitDy=0;" target="s2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l3-s3" edge="1" parent="sensors_block" source="l3" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#17263C;strokeColor=light-dark(#000000, #97a6bb);strokeWidth=1.5;shadow=0;edgeStyle=none;rounded=0;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;labelBackgroundColor=#FFFFFF;fontSize=14;endFill=1;endSize=9;endArrow=block;entryDx=6;entryDy=0;exitDx=-6;exitDy=0;" target="s3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l4-s4" edge="1" parent="sensors_block" source="l4" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#17263C;strokeColor=light-dark(#000000, #97a6bb);strokeWidth=1.5;shadow=0;edgeStyle=none;rounded=0;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;labelBackgroundColor=#FFFFFF;fontSize=14;endFill=1;endSize=9;endArrow=block;entryDx=6;entryDy=0;exitDx=-6;exitDy=0;" target="s4" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l5-s5" edge="1" parent="sensors_block" source="l5" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#17263C;strokeColor=light-dark(#000000, #97a6bb);strokeWidth=1.5;shadow=0;edgeStyle=none;rounded=0;exitX=0.5;exitY=0;exitPerimeter=0;labelBackgroundColor=#FFFFFF;fontSize=14;endFill=1;endSize=9;endArrow=block;exitDx=-6;exitDy=0;entryX=0.5;entryY=1;entryDx=6;entryDy=0;entryPerimeter=0;" target="s5" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l6-s6" edge="1" parent="sensors_block" source="l6" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#17263C;strokeColor=light-dark(#000000, #97a6bb);strokeWidth=1.5;shadow=0;edgeStyle=none;rounded=0;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;labelBackgroundColor=#FFFFFF;fontSize=14;endFill=1;endSize=9;endArrow=block;entryDx=6;entryDy=0;exitDx=-6;exitDy=0;" target="s6" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bagage" parent="1" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#17263C;strokeColor=light-dark(#000000, #97a6bb);strokeWidth=1.5;shadow=0;shape=cube;size=12;direction=south;whiteSpace=wrap;verticalAlign=top;spacingTop=24;fillColor=none;fontSize=20;fontStyle=1;" value="Измерительный узел&lt;br&gt;ESP32, багажник" vertex="1">
+          <mxGeometry height="226" width="204" x="840" y="520.0047" as="geometry" />
+        </mxCell>
+        <mxCell id="bagage_fw" parent="bagage" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#17263C;strokeColor=light-dark(#000000, #97a6bb);strokeWidth=1.5;shadow=0;shape=note;size=13;align=center;verticalAlign=middle;fillColor=#FFFFFF;fontSize=16;" value="Прошивка bagage" vertex="1">
+          <mxGeometry height="65" width="166" x="19" y="122" as="geometry" />
+        </mxCell>
+        <mxCell id="salon" parent="1" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#17263C;strokeColor=light-dark(#000000, #97a6bb);strokeWidth=1.5;shadow=0;shape=cube;size=12;direction=south;whiteSpace=wrap;verticalAlign=top;spacingTop=24;fillColor=none;fontSize=20;fontStyle=1;" value="Узел оповещения&lt;br&gt;ESP32, салон" vertex="1">
+          <mxGeometry height="226" width="204" x="1234" y="519.0047" as="geometry" />
+        </mxCell>
+        <mxCell id="salon_fw" parent="salon" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#17263C;strokeColor=light-dark(#000000, #97a6bb);strokeWidth=1.5;shadow=0;shape=note;size=13;align=center;verticalAlign=middle;fillColor=#FFFFFF;fontSize=16;" value="Прошивка salon" vertex="1">
+          <mxGeometry height="65" width="166" x="19" y="122" as="geometry" />
+        </mxCell>
+        <mxCell id="buzzer" parent="1" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#17263C;strokeColor=light-dark(#000000, #97a6bb);strokeWidth=1.5;shadow=0;shape=cube;size=12;direction=south;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=none;fontSize=17;" value="Пассивный зуммер" vertex="1">
+          <mxGeometry height="104" width="200" x="1237.9981" y="236.00469999999996" as="geometry" />
+        </mxCell>
+        <mxCell id="sensors_block-bagage" edge="1" parent="1" source="sensors_block" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#17263C;strokeColor=light-dark(#000000, #97a6bb);strokeWidth=1.5;shadow=0;edgeStyle=none;rounded=0;entryX=0.5;entryY=1;entryPerimeter=0;labelBackgroundColor=#FFFFFF;fontSize=14;endFill=1;endSize=9;endArrow=none;entryDx=6;entryDy=0;exitX=0.502;exitY=0.003;exitDx=0;exitDy=0;exitPerimeter=0;" target="bagage" value="TRIG и ECHO">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-29" as="offset" />
+            <mxPoint x="570" y="630" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="salon-buzzer" edge="1" parent="1" source="salon" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#17263C;strokeColor=light-dark(#000000, #97a6bb);strokeWidth=1.5;shadow=0;edgeStyle=none;rounded=0;exitX=0;exitY=0.5;exitPerimeter=0;labelBackgroundColor=#FFFFFF;fontSize=14;endFill=1;endSize=9;endArrow=block;exitDx=0;exitDy=-6;entryX=1.006;entryY=0.478;entryDx=0;entryDy=0;entryPerimeter=0;" target="buzzer" value="ШИМ, GPIO25&lt;br&gt;Общий GND">
+          <mxGeometry relative="1" x="0.0597" y="-2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="_i719tdIzpTiZc02P_sG-1" edge="1" parent="1" source="bagage" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=-6;exitDy=0;exitPerimeter=0;entryX=0.477;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;strokeColor=light-dark(#000000, #97a6bb);" target="salon">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="_i719tdIzpTiZc02P_sG-4" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;span style=&quot;color: rgb(23, 38, 60); font-family: Arial; font-size: 14px; white-space: nowrap; background-color: rgb(255, 255, 255);&quot;&gt;ESP-NOW&lt;/span&gt;&lt;br style=&quot;color: rgb(23, 38, 60); font-family: Arial; font-size: 14px; white-space: nowrap;&quot;&gt;&lt;span style=&quot;color: rgb(23, 38, 60); font-family: Arial; font-size: 14px; white-space: nowrap; background-color: rgb(255, 255, 255);&quot;&gt;канал Wi-Fi 1&lt;/span&gt;&lt;br style=&quot;color: rgb(23, 38, 60); font-family: Arial; font-size: 14px; white-space: nowrap;&quot;&gt;&lt;span style=&quot;color: rgb(23, 38, 60); font-family: Arial; font-size: 14px; white-space: nowrap; background-color: rgb(255, 255, 255);&quot;&gt;Пакеты измерений&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="60" x="1109" y="583" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

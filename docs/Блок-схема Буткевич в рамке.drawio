@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36 OPR/125.0.0.0">
   <diagram name="Блок-схема в рамке" id="Структурная">
-    <mxGraphModel dx="2247" dy="1265" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="2996" dy="1687" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -416,7 +416,7 @@
           </mxCell>
         </UserObject>
         <UserObject label="" tags="Фон" id="71">
-          <mxCell edge="1" parent="1" style="vsdxID=429;edgeStyle=none;startArrow=none;endArrow=none;startSize=3;endSize=3;strokeWidth=3;strokeColor=#000000;spacingTop=-2;spacingBottom=-2;spacingLeft=-2;spacingRight=-2;verticalAlign=middle;html=1;labelBackgroundColor=#FFFFFF;rounded=0;">
+          <mxCell edge="1" parent="1" source="30" style="vsdxID=429;edgeStyle=none;startArrow=none;endArrow=none;startSize=3;endSize=3;strokeWidth=3;strokeColor=#000000;spacingTop=-2;spacingBottom=-2;spacingLeft=-2;spacingRight=-2;verticalAlign=middle;html=1;labelBackgroundColor=#FFFFFF;rounded=0;exitX=0;exitY=0;exitDx=0;exitDy=0;">
             <mxGeometry relative="1" as="geometry">
               <Array as="points" />
               <mxPoint x="890" y="937" as="sourcePoint" />
@@ -443,6 +443,55 @@
             <mxPoint x="1200" y="360" as="sourcePoint" />
             <mxPoint x="1290" y="270" as="targetPoint" />
           </mxGeometry>
+        </mxCell>
+        <mxCell id="npkaeUBTlU9HkS-yy-Hi-75" edge="1" parent="1" source="flow-level-assign" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=0.8;endArrow=none;endFill=0;endSize=4;fontFamily=Arial;fontSize=11;fontColor=#000000;exitX=0.5;exitY=0;exitDx=0;exitDy=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="400" y="700" as="sourcePoint" />
+            <mxPoint x="450" y="650" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="npkaeUBTlU9HkS-yy-Hi-76" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Да" vertex="1">
+          <mxGeometry height="30" width="60" x="434" y="644" as="geometry" />
+        </mxCell>
+        <mxCell id="npkaeUBTlU9HkS-yy-Hi-77" edge="1" parent="1" source="flow-level-confirm" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=0.8;endArrow=open;endFill=0;endSize=4;fontFamily=Arial;fontSize=11;fontColor=#000000;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" x="0.0066" as="geometry">
+            <Array as="points">
+              <mxPoint x="600" y="610" />
+              <mxPoint x="600" y="730" />
+            </Array>
+            <mxPoint x="550" y="650" as="sourcePoint" />
+            <mxPoint x="450" y="730" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="npkaeUBTlU9HkS-yy-Hi-78" edge="1" parent="1" source="flow-miss-counter" style="endArrow=none;html=1;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;curved=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="400" y="760" as="sourcePoint" />
+            <mxPoint x="450" y="710" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="npkaeUBTlU9HkS-yy-Hi-80" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Нет" vertex="1">
+          <mxGeometry height="30" width="60" x="557" y="584" as="geometry" />
+        </mxCell>
+        <mxCell id="npkaeUBTlU9HkS-yy-Hi-81" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Нет" vertex="1">
+          <mxGeometry height="30" width="60" x="1411" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="npkaeUBTlU9HkS-yy-Hi-83" edge="1" parent="1" source="flow-level-track" style="endArrow=none;html=1;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;curved=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;" target="flow-save-distance" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="470" y="560" as="sourcePoint" />
+            <mxPoint x="520" y="510" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="npkaeUBTlU9HkS-yy-Hi-84" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="&lt;font style=&quot;font-size: 14px;&quot; face=&quot;GOST type b&quot;&gt;&lt;i&gt;Буткевич&lt;/i&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="20" width="92" x="959" y="1038" as="geometry" />
+        </mxCell>
+        <mxCell id="npkaeUBTlU9HkS-yy-Hi-85" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="&lt;i&gt;&lt;font style=&quot;font-size: 14px;&quot; face=&quot;GOST type b&quot;&gt;Марков&lt;/font&gt;&lt;/i&gt;" vertex="1">
+          <mxGeometry height="20" width="92" x="959" y="1058" as="geometry" />
+        </mxCell>
+        <mxCell id="npkaeUBTlU9HkS-yy-Hi-86" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="&lt;i&gt;&lt;font style=&quot;font-size: 14px;&quot; face=&quot;GOST type b&quot;&gt;Калиновская&lt;/font&gt;&lt;/i&gt;" vertex="1">
+          <mxGeometry height="20" width="92" x="959" y="1078" as="geometry" />
+        </mxCell>
+        <mxCell id="npkaeUBTlU9HkS-yy-Hi-88" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="&lt;i&gt;&lt;font style=&quot;font-size: 14px;&quot; face=&quot;GOST type b&quot;&gt;Марков&lt;/font&gt;&lt;/i&gt;" vertex="1">
+          <mxGeometry height="20" width="92" x="960" y="1098" as="geometry" />
         </mxCell>
         <mxCell id="flow-layer" parent="0" value="Блок-схема из PDF" />
         <mxCell id="flow-sensor-start" parent="flow-layer" style="rounded=1;arcSize=50;absoluteArcSize=0;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=11;fontColor=#000000;fillColor=#ffffff;strokeColor=#000000;strokeWidth=0.8;spacing=0;whiteSpace=wrap;spacingLeft=4;spacingRight=4;" value="Начало" vertex="1">
@@ -487,44 +536,41 @@
         <mxCell id="flow-echo-valid" parent="flow-layer" style="shape=rhombus;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=11;fontColor=#000000;fillColor=#ffffff;strokeColor=#000000;strokeWidth=0.8;spacing=0;whiteSpace=wrap;spacingLeft=4;spacingRight=4;" value="Есть Echo и 0,2 ≤ d ≤ 4 м?" vertex="1">
           <mxGeometry height="80" width="240" x="330" y="350" as="geometry" />
         </mxCell>
-        <mxCell id="flow-save-distance" parent="flow-layer" style="rounded=0;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=11;fontColor=#000000;fillColor=#ffffff;strokeColor=#000000;strokeWidth=0.8;spacing=0;whiteSpace=wrap;spacingLeft=4;spacingRight=4;" value="Сохранить расстояние и обновить уровень&lt;br&gt;приближения" vertex="1">
-          <mxGeometry height="39.996" width="240.002" x="330" y="517.129" as="geometry" />
+        <mxCell id="flow-save-distance" parent="flow-layer" style="rounded=0;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=11;fontColor=#000000;fillColor=#ffffff;strokeColor=#000000;strokeWidth=0.8;spacing=0;whiteSpace=wrap;spacingLeft=4;spacingRight=4;" value="Сохранить расстояние d&lt;br&gt;candidate ← levelForDistance(d)" vertex="1">
+          <mxGeometry height="39.996" width="240.002" x="330" y="449.999" as="geometry" />
         </mxCell>
         <mxCell id="flow-miss-counter" parent="flow-layer" style="rounded=0;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=11;fontColor=#000000;fillColor=#ffffff;strokeColor=#000000;strokeWidth=0.8;spacing=0;whiteSpace=wrap;spacingLeft=4;spacingRight=4;" value="Обновить счётчик пропусков Echo" vertex="1">
-          <mxGeometry height="40.001" width="240.002" x="330" y="617.133" as="geometry" />
+          <mxGeometry height="40.001" width="240.002" x="330" y="773.003" as="geometry" />
         </mxCell>
         <mxCell id="flow-send-packet" parent="flow-layer" style="rounded=0;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=11;fontColor=#000000;fillColor=#ffffff;strokeColor=#000000;strokeWidth=0.8;spacing=0;whiteSpace=wrap;spacingLeft=4;spacingRight=4;" value="Собрать и передать пакет по 6 датчикам,&lt;br&gt;флагам покрытия" vertex="1">
-          <mxGeometry height="40.001" width="240.002" x="330" y="677.134" as="geometry" />
+          <mxGeometry height="40.001" width="240.002" x="330" y="833.004" as="geometry" />
         </mxCell>
         <mxCell id="flow-next-sensor" parent="flow-layer" style="rounded=0;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=11;fontColor=#000000;fillColor=#ffffff;strokeColor=#000000;strokeWidth=0.8;spacing=0;whiteSpace=wrap;spacingLeft=4;spacingRight=4;" value="Перейти к следующему датчику" vertex="1">
-          <mxGeometry height="39.996" width="240.002" x="330" y="737.136" as="geometry" />
+          <mxGeometry height="39.996" width="240.002" x="330" y="893.006" as="geometry" />
         </mxCell>
         <mxCell id="flow-sensor-led" parent="flow-layer" style="rounded=0;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=11;fontColor=#000000;fillColor=#ffffff;strokeColor=#000000;strokeWidth=0.8;spacing=0;whiteSpace=wrap;spacingLeft=4;spacingRight=4;" value="Обновить светодиод по пропускам Echo и&lt;br&gt;состоянию связи" vertex="1">
-          <mxGeometry height="40.001" width="240.002" x="330" y="817.128" as="geometry" />
+          <mxGeometry height="40.001" width="240.002" x="330" y="972.998" as="geometry" />
         </mxCell>
-        <mxCell id="flow-missing-echo" parent="flow-layer" style="rounded=0;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=11;fontColor=#000000;fillColor=#ffffff;strokeColor=#000000;strokeWidth=0.8;spacing=0;whiteSpace=wrap;spacingLeft=4;spacingRight=4;" value="Отметить отсутствие Echo Или выход за&lt;br&gt;диапазон, сохранить прежний уровень&lt;br&gt;приближения" vertex="1">
-          <mxGeometry height="59.996" width="240.002" x="690.006" y="360.002" as="geometry" />
+        <mxCell id="flow-missing-echo" parent="flow-layer" style="rounded=0;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=11;fontColor=#000000;fillColor=#ffffff;strokeColor=#000000;strokeWidth=0.8;spacing=0;whiteSpace=wrap;spacingLeft=4;spacingRight=4;" value="Отметить отсутствие Echo или выход за&lt;br&gt;диапазон, сохранить прежний уровень&lt;br&gt;приближения" vertex="1">
+          <mxGeometry height="59.996" width="240.002" x="599.996" y="360.002" as="geometry" />
         </mxCell>
         <mxCell id="flow-sensor-wait" parent="flow-layer" style="rounded=0;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=11;fontColor=#000000;fillColor=#ffffff;strokeColor=#000000;strokeWidth=0.8;spacing=0;whiteSpace=wrap;spacingLeft=4;spacingRight=4;" value="Подождать 100 мс" vertex="1">
-          <mxGeometry height="42.003" width="240.002" x="330" y="887.122" as="geometry" />
+          <mxGeometry height="42.003" width="240.002" x="330" y="1042.992" as="geometry" />
         </mxCell>
         <mxCell id="flow-receive-ack" parent="flow-layer" style="shape=process;size=0.05;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=11;fontColor=#000000;fillColor=#ffffff;strokeColor=#000000;strokeWidth=0.8;spacing=0;whiteSpace=wrap;spacingLeft=4;spacingRight=4;whiteSpace=nowrap;spacingLeft=0;spacingRight=0;" value="Принять ACK от salon" vertex="1">
-          <mxGeometry height="39.99" width="199.995" x="710.002" y="659.134" as="geometry" />
+          <mxGeometry height="39.99" width="199.995" x="838.722" y="659.134" as="geometry" />
         </mxCell>
         <mxCell id="flow-ack-current" parent="flow-layer" style="shape=rhombus;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=11;fontColor=#000000;fillColor=#ffffff;strokeColor=#000000;strokeWidth=0.8;spacing=0;whiteSpace=wrap;spacingLeft=4;spacingRight=4;" value="Сеанс и номер подтверждения&amp;nbsp;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(237, 237, 237));&quot;&gt;актуальны?&lt;/span&gt;" vertex="1">
-          <mxGeometry height="80" width="200" x="710" y="719" as="geometry" />
+          <mxGeometry height="80" width="200" x="838.72" y="719" as="geometry" />
         </mxCell>
         <mxCell id="flow-update-link" parent="flow-layer" style="shape=process;size=0.05;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=11;fontColor=#000000;fillColor=#ffffff;strokeColor=#000000;strokeWidth=0.8;spacing=0;whiteSpace=wrap;spacingLeft=4;spacingRight=4;whiteSpace=nowrap;spacingLeft=0;spacingRight=0;" value="Обновить время связи" vertex="1">
-          <mxGeometry height="40.007" width="199.995" x="710.002" y="817.122" as="geometry" />
+          <mxGeometry height="40.007" width="199.995" x="838.722" y="817.122" as="geometry" />
         </mxCell>
         <mxCell id="flow-sensor-loop-join" parent="flow-layer" style="shape=ellipse;fillColor=none;strokeColor=none;perimeter=none;resizable=0;" value="" vertex="1">
           <mxGeometry x="450.004" y="217.12" as="geometry" />
         </mxCell>
         <mxCell id="flow-salon-loop-join" parent="flow-layer" style="shape=ellipse;fillColor=none;strokeColor=none;perimeter=none;resizable=0;" value="" vertex="1">
           <mxGeometry x="1289.998" y="247.118" as="geometry" />
-        </mxCell>
-        <mxCell id="flow-sensor-echo-join" parent="flow-layer" style="shape=ellipse;fillColor=none;strokeColor=none;perimeter=none;resizable=0;" value="" vertex="1">
-          <mxGeometry x="450.004" y="589.131" as="geometry" />
         </mxCell>
         <mxCell id="flow-sensor-start-to-sensor-setup" edge="1" parent="flow-layer" source="flow-sensor-start" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=0.8;endArrow=none;endFill=0;endSize=4;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;fontFamily=Arial;fontSize=11;fontColor=#000000;" target="flow-sensor-setup" value="">
           <mxGeometry relative="1" as="geometry" />
@@ -547,12 +593,6 @@
           <mxGeometry relative="1" x="-0.055" as="geometry">
             <mxPoint x="12.757" y="0.001" as="offset" />
           </mxGeometry>
-        </mxCell>
-        <mxCell id="flow-save-distance-to-sensor-echo-join" edge="1" parent="flow-layer" source="flow-save-distance" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=0.8;endArrow=none;endFill=0;endSize=4;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0.5;entryPerimeter=0;fontFamily=Arial;fontSize=11;fontColor=#000000;" target="flow-sensor-echo-join" value="">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="flow-sensor-echo-join-to-miss-counter" edge="1" parent="flow-layer" source="flow-sensor-echo-join" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=0.8;endArrow=none;endFill=0;endSize=4;exitX=0.5;exitY=0.5;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;fontFamily=Arial;fontSize=11;fontColor=#000000;" target="flow-miss-counter" value="">
-          <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="flow-miss-counter-to-send-packet" edge="1" parent="flow-layer" source="flow-miss-counter" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=0.8;endArrow=none;endFill=0;endSize=4;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;fontFamily=Arial;fontSize=11;fontColor=#000000;" target="flow-send-packet" value="">
           <mxGeometry relative="1" as="geometry" />
@@ -577,12 +617,12 @@
             <mxPoint x="450" y="160" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="flow-poll-due-to-sensor-led" edge="1" parent="flow-layer" source="flow-poll-due" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=0.8;endArrow=open;endFill=0;endSize=4;exitX=0;exitY=0.5;entryX=0;entryY=0.5;entryPerimeter=0;fontFamily=Arial;fontSize=11;fontColor=#000000;exitDx=0;exitDy=0;" value="Нет">
-          <mxGeometry relative="1" x="-0.9536" y="-15" as="geometry">
+        <mxCell id="flow-poll-due-to-sensor-led" edge="1" parent="flow-layer" source="flow-poll-due" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=0.8;endArrow=open;endFill=0;endSize=4;exitX=0;exitY=0.5;entryX=0;entryY=0.5;fontFamily=Arial;fontSize=11;fontColor=#000000;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" target="flow-send-packet" value="Нет">
+          <mxGeometry relative="1" x="-0.9544" y="-15" as="geometry">
             <mxPoint as="offset" />
             <Array as="points">
               <mxPoint x="210" y="216" />
-              <mxPoint x="210.002" y="833.126" />
+              <mxPoint x="210" y="853" />
             </Array>
             <mxPoint x="330" y="211.125" as="sourcePoint" />
             <mxPoint x="330" y="833.1285" as="targetPoint" />
@@ -593,11 +633,12 @@
             <mxPoint x="-0.002" y="-12.662" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="flow-missing-echo-to-sensor-echo-join" edge="1" parent="flow-layer" source="flow-missing-echo" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=0.8;endArrow=open;endFill=0;endSize=4;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0.5;entryPerimeter=0;fontFamily=Arial;fontSize=11;fontColor=#000000;" target="flow-sensor-echo-join" value="">
-          <mxGeometry relative="1" as="geometry">
+        <mxCell id="flow-missing-echo-to-sensor-echo-join" edge="1" parent="flow-layer" source="flow-missing-echo" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=0.8;endArrow=open;endFill=0;endSize=4;exitX=0.5;exitY=1;exitPerimeter=0;fontFamily=Arial;fontSize=11;fontColor=#000000;" value="">
+          <mxGeometry relative="1" x="-0.4333" as="geometry">
             <Array as="points">
-              <mxPoint x="810.005" y="589.131" />
+              <mxPoint x="720" y="750" />
             </Array>
+            <mxPoint x="450" y="750" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="flow-salon-start-to-salon-setup" edge="1" parent="flow-layer" source="flow-salon-start" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=0.8;endArrow=none;endFill=0;endSize=4;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;fontFamily=Arial;fontSize=11;fontColor=#000000;" target="flow-salon-setup" value="">
@@ -645,7 +686,7 @@
             <mxPoint x="1290" y="179" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="flow-send-ack-to-receive-ack" edge="1" parent="flow-layer" source="flow-send-ack" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=0.8;endArrow=open;endFill=0;endSize=4;exitX=0;exitY=0.5;exitPerimeter=0;entryX=1;entryY=0.5;entryPerimeter=0;fontFamily=Arial;fontSize=11;fontColor=#000000;dashed=1;dashPattern=3 2;" target="flow-receive-ack" value="">
+        <mxCell id="flow-send-ack-to-receive-ack" edge="1" parent="flow-layer" source="flow-send-ack" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=0.8;endArrow=open;endFill=0;endSize=4;exitX=0;exitY=0.5;exitPerimeter=0;entryX=1;entryY=0.5;entryPerimeter=0;fontFamily=Arial;fontSize=11;fontColor=#000000;" target="flow-receive-ack" value="">
           <mxGeometry relative="1" x="-0.0046" as="geometry">
             <Array as="points">
               <mxPoint x="1089.999" y="507.132" />
@@ -662,15 +703,34 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="flow-ack-current-to-receive-ack" edge="1" parent="flow-layer" source="flow-ack-current" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=0.8;endArrow=open;endFill=0;endSize=4;exitX=0;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;fontFamily=Arial;fontSize=11;fontColor=#000000;" target="flow-receive-ack" value="Нет">
-          <mxGeometry relative="1" x="-0.7781" y="-8" as="geometry">
+          <mxGeometry relative="1" x="-0.6959" y="-8" as="geometry">
             <mxPoint as="offset" />
             <Array as="points">
-              <mxPoint x="614.28" y="759" />
-              <mxPoint x="614.28" y="680" />
+              <mxPoint x="780" y="759" />
+              <mxPoint x="780" y="679.13" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="flow-update-link-to-sensor-led" edge="1" parent="flow-layer" source="flow-update-link" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=0.8;endArrow=open;endFill=0;endSize=4;exitX=0;exitY=0.5;exitPerimeter=0;entryX=1;entryY=0.5;entryPerimeter=0;fontFamily=Arial;fontSize=11;fontColor=#000000;" target="flow-sensor-led" value="">
+        <mxCell id="flow-update-link-to-sensor-led" edge="1" parent="flow-layer" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=0.8;endArrow=open;endFill=0;endSize=4;exitX=0;exitY=0.5;exitPerimeter=0;entryX=1;entryY=0.5;fontFamily=Arial;fontSize=11;fontColor=#000000;entryDx=0;entryDy=0;" value="">
+          <mxGeometry relative="1" x="0.0718" as="geometry">
+            <Array as="points">
+              <mxPoint x="760" y="838.13" />
+              <mxPoint x="760" y="993" />
+            </Array>
+            <mxPoint x="838.7220000000002" y="838.1254999999999" as="sourcePoint" />
+            <mxPoint x="570.0020000000002" y="992.9984999999999" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="flow-level-track" parent="flow-layer" style="rounded=0;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=11;fontColor=#000000;fillColor=#ffffff;strokeColor=#000000;strokeWidth=0.8;spacing=0;whiteSpace=wrap;spacingLeft=4;spacingRight=4;" value="Проверить порог отпускания&lt;br&gt;и два совпадающих замера подряд" vertex="1">
+          <mxGeometry height="44" width="240" x="330" y="510" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-level-confirm" parent="flow-layer" style="shape=rhombus;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=11;fontColor=#000000;fillColor=#ffffff;strokeColor=#000000;strokeWidth=0.8;spacing=0;whiteSpace=wrap;spacingLeft=4;spacingRight=4;" value="Кандидат ≥ текущего&lt;br&gt;уровня или снижение&lt;br&gt;подтверждено?" vertex="1">
+          <mxGeometry height="80" width="240" x="330" y="570" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-level-assign" parent="flow-layer" style="rounded=0;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=11;fontColor=#000000;fillColor=#ffffff;strokeColor=#000000;strokeWidth=0.8;spacing=0;whiteSpace=wrap;spacingLeft=4;spacingRight=4;" value="Принять новый уровень&lt;br&gt;и сбросить счётчик" vertex="1">
+          <mxGeometry height="40" width="180" x="360" y="670" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-level-track-to-level-confirm" edge="1" parent="flow-layer" source="flow-level-track" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=0.8;endArrow=none;endFill=0;endSize=4;fontFamily=Arial;fontSize=11;fontColor=#000000;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" target="flow-level-confirm" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
       </root>
