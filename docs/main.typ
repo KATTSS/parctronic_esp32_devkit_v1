@@ -11,35 +11,24 @@
   image(path, width: width),
 )
 
-// Титульник курсового проекта
-// Меняем под себя, если нужно
 #include "Title.typ"
-
-// Обычно после титульника идут два листа с заданием,
-// поэтому страница с содержанием является 4-й по номеру
-#counter(page).update(4)
+#pagebreak()
 
 // Полное содержание, которое включает приложения
 // Обычный #outline приложения не включает
 #{
+  set page(footer: none)
+  // После титульника учитываются два листа с заданием.
+  counter(page).update(4)
+
   set outline(depth: 3, indent: 1em)
   set outline.entry(fill: repeat[.])
   stp2024.full_outline()
 }
 
 #show heading.where(level: 3): it => context {
-  set text(size: 14pt)
   let number = counter(heading).display(it.numbering)
-  block(
-    above: 2.3em,
-    below: 1.15em,
-    sticky: true,
-    grid(
-      columns: (auto, 1fr),
-      column-gutter: 0.25em,
-      text(weight: "bold", number), text(weight: "regular", it.body),
-    ),
-  )
+  [#text(weight: "bold", number) #text(weight: "regular", it.body)]
 }
 
 #stp2024.heading_unnumbered[Введение]
@@ -57,7 +46,7 @@
 
 Выполнение этих условий позволит обеспечить устойчивость работы и быстроту реакции системы в реальных условиях.
 
-При оформлении пояснительной записки использован СТП 01-2024 \[1\].
+Курсовой проект оформлен в соответствии со стандартом предприятия СТП 01-2024 \[1\].
 
 = Архитектура вычислительной системы
 
@@ -127,9 +116,8 @@
 
 В основе ультразвуковых датчиков лежит пьезоизлучатель – устройство, основанное на свойствах материалов, способных под воздействием электрического напряжения колебаться с определённой частотой. Такие приборы характеризуются небольшими размерами и низким электропотреблением, поэтому подходят для автомобильных парктроников.
 
-=== Ультразвуковой датчик #emph[JSN-SR04T];
-
-Ультразвуковой датчик #emph[JSN-SR04T]; состоит из двух модулей: выносного влагозащищённого преобразователя и платы управления. Соединение платы и датчика осуществляется при помощи двухконтактного разъёма. Такая конструкция позволяет расположить чувствительный элемент на внешней части автомобиля, а элемент управления – в защищённом от внешних факторов корпусе автомобиля.
+#v(2.3em, weak: true)
+#heading(level: 3)[Ультразвуковой датчик #emph[JSN-SR04T]]. Датчик состоит из двух модулей: выносного влагозащищённого преобразователя и платы управления. Соединение платы и датчика осуществляется при помощи двухконтактного разъёма. Такая конструкция позволяет расположить чувствительный элемент на внешней части автомобиля, а элемент управления – в защищённом от внешних факторов корпусе автомобиля.
 
 Для проведения измерений датчик закрепляется на бампере автомобиля и подключается к управляющей плате, расположенной внутри корпуса автомобиля. Измерение начинается при подаче сигнала длительностью не менее 10 мкс на вывод #emph[TRIG]; платы. После запуска дальномер излучает восемь периодов сигнала частотой 40 кГц. При получении отражения плата формирует на выводе #emph[ECHO]; импульс, длительность которого пропорциональна расстоянию до препятствия \[6\].
 
@@ -145,9 +133,8 @@
 
 Стоит отметить, что датчик питается от 5 В, а входы #emph[ESP32]; рассчитаны на логику 3,3 В. Поэтому подключение вывода #emph[ECHO]; к соответствующему #emph[GPIO]; на #emph[ESP32]; осуществляется через делитель напряжения на резисторах 1 кОм, 2 кОм.
 
-=== Ультразвуковой датчик #emph[AJ-SR04M];
-
-Конструктивно аналогичным ранее рассмотренному #emph[JSN-SR04T]; является ультразвуковой датчик #emph[AJ-SR04M];, также состоящий из выносного ультразвукового преобразователя и управляющей платы.
+#v(2.3em, weak: true)
+#heading(level: 3)[Ультразвуковой датчик #emph[AJ-SR04M]]. Конструктивно аналогичным ранее рассмотренному #emph[JSN-SR04T]; является ультразвуковой датчик #emph[AJ-SR04M];, также состоящий из выносного ультразвукового преобразователя и управляющей платы.
 
 Принцип измерения #emph[AJ-SR04M]; также основан на определении времени возвращения отражённой волны. Для версии 2.0 изготовитель указывает нижнюю границу измерений 20 см и цикл 50 мс \[7\]. Оба типа датчиков можно опрашивать одинаково, учитывая их рабочие диапазоны.
 
@@ -558,7 +545,7 @@
   label: <app-b>,
 )[
   #stp2024.listing[#raw("src/bagage/main.cpp")][
-    ```cpp
+    ```
     #include <Arduino.h>
     #include <BuiltinLed.h>
     #include <EspNowManager.h>
@@ -680,7 +667,7 @@
   ]
 
   #stp2024.listing[#raw("src/bagage/Sonar.h")][
-    ```cpp
+    ```
     #ifndef SONAR_H
     #define SONAR_H
 
@@ -703,7 +690,7 @@
   ]
 
   #stp2024.listing[#raw("src/bagage/Sonar.cpp")][
-    ```cpp
+    ```
     #include <Arduino.h>
     #include "Sonar.h"
     #include <Parktronic.h>
@@ -737,7 +724,7 @@
   #pagebreak(weak: true)
 
   #stp2024.listing[#raw("src/salon/main.cpp")][
-    ```cpp
+    ```
     #include <Arduino.h>
     #include <BuiltinLed.h>
     #include <EspNowManager.h>
@@ -921,7 +908,7 @@
   ]
 
   #stp2024.listing[#raw("src/salon/Buzzer.h")][
-    ```cpp
+    ```
     #pragma once
 
     #include <Arduino.h>
@@ -956,7 +943,7 @@
   ]
 
   #stp2024.listing[#raw("src/salon/Buzzer.cpp")][
-    ```cpp
+    ```
     #include "Buzzer.h"
     #include <Parktronic.h>
 
@@ -1054,7 +1041,7 @@
   ]
 
   #stp2024.listing[#raw("lib/Parktronic/Parktronic.h")][
-    ```cpp
+    ```
     #pragma once
 
     #include <stddef.h>
@@ -1164,7 +1151,7 @@
   ]
 
   #stp2024.listing[#raw("lib/Parktronic/BuiltinLed.h")][
-    ```cpp
+    ```
     #pragma once
 
     #include <Arduino.h>
@@ -1189,7 +1176,7 @@
   ]
 
   #stp2024.listing[#raw("lib/network/Packets.h")][
-    ```cpp
+    ```
     #pragma once
 
     #include <Parktronic.h>
@@ -1302,7 +1289,7 @@
   ]
 
   #stp2024.listing[#raw("lib/network/EspNowManager.h")][
-    ```cpp
+    ```
     #pragma once
 
     #include <Arduino.h>
@@ -1395,7 +1382,7 @@
   ]
 
   #stp2024.listing[#raw("lib/network/EspNowManager.cpp")][
-    ```cpp
+    ```
     #include "EspNowManager.h"
     #include <WiFiType.h>
     #include <WiFi.h>
@@ -1642,7 +1629,7 @@
   ]
 
   #stp2024.listing[#raw("lib/network/MacAddress.h")][
-    ```cpp
+    ```
     #pragma once
 
     #include <Arduino.h>
@@ -1713,7 +1700,7 @@
   ]
 
   #stp2024.listing[#raw("lib/Logger/Logger.h")][
-    ```cpp
+    ```
     #pragma once
     #include <Arduino.h>
 
@@ -1773,7 +1760,7 @@
   ]
 
   #stp2024.listing[#raw("platformio.ini")][
-    ```ini
+    ```
     [env]
     platform = https://github.com/pioarduino/platform-espressif32/releases/download/stable/platform-espressif32.zip
     board = esp32doit-devkit-v1
@@ -1822,3 +1809,5 @@
   type: [обязательное],
   label: <app-e>,
 )[]
+
+#include "documents-register.typ"
