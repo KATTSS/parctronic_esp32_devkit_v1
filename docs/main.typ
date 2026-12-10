@@ -21,7 +21,7 @@
   // После титульника учитываются два листа с заданием.
   counter(page).update(4)
 
-  set outline(depth: 3, indent: 1em)
+  set outline(depth: 2, indent: 1em)
   set outline.entry(fill: repeat[.])
   stp2024.full_outline()
 }
